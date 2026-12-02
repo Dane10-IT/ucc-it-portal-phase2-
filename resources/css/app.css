@@ -1,3 +1,86 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background:white
+}
+
+nav {
+    background: #003366;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.fab{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#007bff;
+    color:white;
+    text-align:center;
+    line-height:60px;
+    font-size:24px;
+}
+
+.staff-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.staff-card{
+    width:300px;
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:#fff;
+}
+
+.staff-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.staff-card a{
+    display:inline-block;
+    padding:8px 15px;
+    background:#003366;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+.fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #007bff;
+    color: white;
+    font-size: 28px;
+    text-align: center;
+    line-height: 60px;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+}
+.fab:hover {
+    background: #0056b3;
+    color: white;
+}

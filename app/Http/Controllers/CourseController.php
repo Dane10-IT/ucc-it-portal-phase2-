@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Course;
+
+class CourseController extends Controller
+{
+    public function index()
+    {
+        $courses = Course::all();
+
+        return view('courses.index', compact('courses'));
+    }
+
+    public function show(Course $course)
+    {
+        return view('courses.show', compact('course'));
+    }
+
+    public function adminIndex()
+{
+    $courses = \App\Models\Course::all();
+    return view('admin.courses.index', compact('courses'));
+}
+}
