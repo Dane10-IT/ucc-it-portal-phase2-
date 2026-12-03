@@ -34,6 +34,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
+    // FIXED: This was '/admin' before, which made /admin/admin
+    // Now '/' + prefix 'admin' = /admin
+    Route::get('/', function () {
+        return redirect()->route('admin.dashboard');
+    })->name('home');
+
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
@@ -59,6 +65,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         $messages = \App\Models\Message::latest()->get();
         return view('admin.messages', compact('messages'));
     })->name('messages.index');
+
 });
 
 require __DIR__.'/auth.php';
