@@ -58,7 +58,7 @@ class StaffController extends Controller
             'position' => 'required',
             'email' => 'required|email',
             'phone' => 'required',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'required|image|max:2048',
         ]);
 
         if ($request->hasFile('photo')) {

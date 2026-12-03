@@ -34,8 +34,6 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
 
-    // FIXED: This was '/admin' before, which made /admin/admin
-    // Now '/' + prefix 'admin' = /admin
     Route::get('/', function () {
         return redirect()->route('admin.dashboard');
     })->name('home');
@@ -44,7 +42,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         return view('admin.dashboard');
     })->name('dashboard');
 
-    // Courses - FULL resource
+    // Courses - FULL resource - THIS LETS YOU ADD COURSE
     Route::get('/courses', [CourseController::class, 'adminIndex'])->name('courses.index');
     Route::get('/courses/create', [CourseController::class, 'create'])->name('courses.create');
     Route::post('/courses', [CourseController::class, 'store'])->name('courses.store');
@@ -60,7 +58,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::put('/staff/{staff}', [StaffController::class, 'update'])->name('staff.update');
     Route::delete('/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy');
 
-    // Messages
+    // Messages - list only, newest first, no add/delete
     Route::get('/messages', function () {
         $messages = \App\Models\Message::latest()->get();
         return view('admin.messages', compact('messages'));

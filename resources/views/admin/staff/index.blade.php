@@ -2,7 +2,10 @@
 
 @section('content')
 
-<h1>Faculty / Staff Directory</h1>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Faculty / Staff Directory</h1>
+    <a href="{{ route('admin.staff.create') }}" style="background: #0a2a5e; color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">+ Add Staff</a>
+</div>
 
 <div class="staff-container">
 

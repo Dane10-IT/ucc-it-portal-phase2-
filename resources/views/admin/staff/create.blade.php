@@ -51,7 +51,11 @@
         <div>
             <label>Photo</label>
             <input type="file"
-                   name="photo">
+                   name="photo"
+                   required>
+            @error('photo')
+                <p style="color: red;">{{ $message }}</p>
+            @enderror
         </div>
 
         <br>
